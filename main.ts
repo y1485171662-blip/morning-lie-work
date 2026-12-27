@@ -1,8 +1,14 @@
-// One Sentence: The Lie You Tell Yourself Every Morning (Node 22, standard library only).
-// Prints one sentence of at most 240 characters to stdout.
-const line = "After the third snooze I tell myself I'll just check my phone for one minute in bed, knowing that minute has a family, a mortgage, and plans to stay till noon.";
+// One sentence: the lie you tell yourself in the morning.
+// Original entry for make.fun — writes exactly one sentence to
+// /output/entry.txt (or $MAKEFUN_OUTPUT_DIR/entry.txt) and echoes it.
 
-if (line.length < 1 || line.length > 240) {
-  throw new Error(`entry must be 1 to 240 characters (got ${line.length})`);
-}
-console.log(line);
+import { mkdirSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+
+const sentence =
+  "I'm not hitting snooze, I tell myself; I'm just scheduling my ambition for nine minutes from now, when a better-rested future me will definitely handle everything.";
+
+const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+mkdirSync(outDir, { recursive: true });
+writeFileSync(join(outDir, "entry.txt"), sentence + "\n", "utf8");
+console.log(sentence);
